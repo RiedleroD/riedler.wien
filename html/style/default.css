@@ -177,13 +177,16 @@ input[type="button"] {
 	
 	background-color: var(--i_bg);
 	color: var(--i_txt);
-	text-shadow: .0125em -.025em .025em var(--i_bg), -.0125em .025em .05em var(--i_sh2);
+	text-shadow:
+		.025rem -.05rem .025rem var(--i_bg),
+		-.025rem .05rem .1rem var(--i_sh2)
+	;
 	box-shadow:
 		calc(var(--depth) * -0.33) calc(var(--depth) * 0.75) .05em calc(0.75 * var(--depth) - .05em) var(--acc_dd) inset,
-		calc(.2em - var(--depth)) var(--depth) .1em -.2em var(--i_sh1) inset,
-		calc(-.05em - var(--depth) * 0.25) calc(0.25 * var(--depth) + .125em) .1em -.05em var(--i_hl) inset,
-		calc(.05em - var(--depth)) calc(var(--depth) - .2em) .05em -.1em var(--i_sh1) inset,
-		-.2em var(--depth) .1em -.2em var(--i_sh1) inset
+		calc(.2rem - var(--depth)) var(--depth) .1rem -.2rem var(--i_sh1) inset,
+		calc(.05rem - var(--depth)) calc(var(--depth) - .2rem) .05rem -.1rem var(--i_sh1) inset,
+		calc(-.05rem - var(--depth) * 0.25) calc(0.25 * var(--depth) + .125rem) .1rem -.05rem var(--i_hl) inset,
+		-.2rem var(--depth) .1rem -.2rem var(--i_sh1) inset
 	;
 	border: none;
 	margin: .2em .1em;
@@ -201,8 +204,8 @@ input[type="button"] {
 		z-index: -1;
 		transition: inherit;
 		box-shadow:
-			0 0 .05em var(--acc_ddd),
-			0 0 .1em var(--acc_ddd),
+			0 0 .05rem var(--acc_ddd),
+			0 0 .1rem var(--acc_ddd),
 			calc(var(--hdep) - .05em) calc(.15em - var(--depth)) .05em 0 var(--acc_ddd)
 		;
 		mix-blend-mode: darken;
