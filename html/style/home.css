@@ -2,7 +2,7 @@ body {
 	height: 100vh;
 	box-sizing: border-box;
 	margin: 0;
-	background-image: url(/resource/misc/Riedler_tileable.svg);
+	background-image: var(--mainpage-bg);
 	background-size: 20em;
 	background-repeat: repeat;
 }

@@ -1,4 +1,6 @@
 <?php
+	require_once(__DIR__.'/../constants.php');
+	
 	sessionSetup();
 	
 	require_once('db_user.php');
@@ -11,18 +13,24 @@
 				<meta charset="UTF-8"/>
 				<meta name="viewport" content="width=device-width, initial-scale=1.0">
 				<title><?= $title ?></title>
-				<link rel="icon" type="image/svg+xml" href="/resource/icons/favicon.svg" sizes="any"/>
-				<link rel="alternate icon" type="image/png" href="/resource/icons/favicon96x96.png" sizes="96x96"/>
-				<link rel="alternate icon" type="image/png" href="/resource/icons/favicon180x180.png" sizes="180x180"/>
-				<link rel="shortcut icon" type="image/x-icon" href="/resource/icons/favicon.ico" sizes="16x16"/>
-				<link rel="apple-touch-icon" type="image/png" href="/resource/icons/favicon180x180.png" sizes="180x180"/>
+				<link rel="icon" type="image/svg+xml" href="<?=ROOT_RESOURCE?>/icons/favicon.svg" sizes="any"/>
+				<link rel="alternate icon" type="image/png" href="<?=ROOT_RESOURCE?>/icons/favicon96x96.png" sizes="96x96"/>
+				<link rel="alternate icon" type="image/png" href="<?=ROOT_RESOURCE?>/icons/favicon180x180.png" sizes="180x180"/>
+				<link rel="shortcut icon" type="image/x-icon" href="<?=ROOT_RESOURCE?>/icons/favicon.ico" sizes="16x16"/>
+				<link rel="apple-touch-icon" type="image/png" href="<?=ROOT_RESOURCE?>/icons/favicon180x180.png" sizes="180x180"/>
+				<style>
+/* this is terrible but idk of a better way to do it on this tech stack */
+:root {
+	--mainpage-bg: url(<?=ROOT_RESOURCE?>/misc/Riedler_tileable.svg);
+}
+				</style>
 				<?php
 					array_unshift($styles,"/style/default.css");
 					foreach($styles as $style){
-						echo "<link rel='stylesheet' href='$style'>";
+						echo '<link rel="stylesheet" href="'.ROOT.$style.'">';
 					}
 				?>
-				<script async src="/jizz/default.js"></script>
+				<script async src="<?=ROOT?>/jizz/default.js"></script>
 				<?= $custom ?>
 			</head>
 		<?php
@@ -34,21 +42,21 @@
 				<?php
 					//TODO: replace login btn with account btn when logged in
 					if($_SESSION['userid']==0){
-						echo '<a href="/login/" class="btn" id="loginbtn">Login</a>';
+						echo '<a href="'.ROOT.'/login/" class="btn" id="loginbtn">Login</a>';
 					}else{
-						echo '<a href="/login/" class="btn" id="loginbtn">Logout</a>';
+						echo '<a href="'.ROOT.'/login/" class="btn" id="loginbtn">Logout</a>';
 						
 						$udb = new accountdb();
 						$user = $udb->get_user_by_id($_SESSION['userid']);
 						
 						if($user['type']=='Admin'){
-							echo '<a href="/admin/" class="btn">Admin Tools</a>';
+							echo '<a href="'.ROOT.'/admin/" class="btn">Admin Tools</a>';
 						}
 					}
 				?>
 				<div id="navpad_left"></div>
 			</div>
-			<img id="logo" src="/resource/icons/favicon.svg"/>
+			<img id="logo" src="<?=ROOT_RESOURCE?>/icons/favicon.svg"/>
 			<div>
 				<div id="navpad_right"></div>
 		<?php
@@ -58,7 +66,7 @@
 			"Music"=>"/music",
 			"Home"=>"/");
 		foreach($items as $txt=>$lnk){
-			echo "<a href='$lnk' class='btn'>$txt</a>";
+			echo '<a href="'.ROOT.$lnk.'" class="btn">'.$txt.'</a>';
 		}
 		echo '</div></nav>';
 	}
@@ -103,7 +111,7 @@
 		if(strlen($name)>5){
 			throw new Exception("rwicon name length can't be longer than 5 characters. Instead, $name is ".strlen($name));
 		}
-		return "/resource/rwicons/$name.svg";
+		return ROOT_RESOURCE."/rwicons/$name.svg";
 	}
 	function services_as_html($services){
 		foreach($services as list($abbr, $mylink, $name)){
