@@ -13,6 +13,26 @@
 			<a class="btn">About</a>
 		</div>
 		<aside class="outset">
+			<a href="//cuties.zip"><img aria-hidden src="//cuties.zip/static/88x31.png" width="88" height="31" class="pixel"></a>
+			<div class="outset__wrapper">
+				<svg class="imagemap" viewBox="0 0 238 106">
+					<image class="pixel" aria-hidden href="//ring.acab.dev/img/webring-2x.gif"/>
+					<a alt="A previous track button" title="Previous!" href="//ring.acab.dev/prev/1mz0k8mgat">
+						<path d="M24 86H68V52H24z"/>
+					</a>
+					<a alt="A shuffle button!" title="Surprise me~" href="//ring.acab.dev/rand/1mz0k8mgat">
+						<path d="M74 86H118V52H74z"/>
+					</a>
+					<a alt="A next track button" title="Next!" href="//ring.acab.dev/next/1mz0k8mgat">
+						<path d="M124 86H168V52H124z"/>
+					</a>
+					<a alt="A glider!" title="So, what is this webring thing about again?" href="//ring.acab.dev/">
+						<path d="M176 50H216V90H176z"/>
+					</a>
+				</svg>
+				<div class="outset"></div>
+			</div>
+			<hr/>
 		</aside>
 	</main>
 	<?php genFooter(); ?>

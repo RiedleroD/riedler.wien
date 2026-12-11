@@ -23,9 +23,20 @@ main {
 	}
 	>aside {
 		grid-area: sidebar;
+		box-sizing: border-box;
 		/* TODO: horizontal variant for mobile */
+		display: flex;
+		gap: .5rem;
+		flex-direction: column;
 		height: 100%;
 		width: 15rem;
+		padding: 1rem;
+		overflow-y: auto;
+		
+		img {
+			width: 100%;
+			height: auto;
+		}
 	}
 }
 
@@ -36,4 +47,28 @@ main {
 	max-height: 50vh;
 	aspect-ratio: 1/1;
 	mix-blend-mode: screen;
+}
+
+.outset__wrapper {
+	display: flex;
+	position: relative;
+	
+	>.outset {
+		pointer-events: none;
+		position: absolute;
+		background-color: #0000;
+		margin: 0;
+		height: 100%;
+		width: 100%;
+		mix-blend-mode: luminosity;
+	}
+	
+	>svg.imagemap {
+		>a>path {
+			fill: #0000;
+		}
+		>image {
+			opacity: 1;
+		}
+	}
 }

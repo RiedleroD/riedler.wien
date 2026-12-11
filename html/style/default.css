@@ -123,6 +123,7 @@ main {/*doesn't work with newest firefox since they introduced those new scrollb
 }
 .outset {
 	position: relative;
+	z-index: 1;
 	margin: 0.5rem;
 	box-shadow:
 		-.025rem .1rem .1rem -.05rem var(--acc_h) inset,
@@ -270,6 +271,11 @@ input[type="button"] {
 }
 input[type="submit"] {
 	font-weight:bold;
+}
+/* pixelized images */
+.pixel {
+	image-rendering: crisp-edges;
+	image-rendering: pixelated;
 }
 /* play buttons for masterplayer */
 .btn.play,
