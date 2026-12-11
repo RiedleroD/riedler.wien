@@ -18,12 +18,6 @@
 				<link rel="alternate icon" type="image/png" href="<?=ROOT_RESOURCE?>/icons/favicon180x180.png" sizes="180x180"/>
 				<link rel="shortcut icon" type="image/x-icon" href="<?=ROOT_RESOURCE?>/icons/favicon.ico" sizes="16x16"/>
 				<link rel="apple-touch-icon" type="image/png" href="<?=ROOT_RESOURCE?>/icons/favicon180x180.png" sizes="180x180"/>
-				<style>
-/* this is terrible but idk of a better way to do it on this tech stack */
-:root {
-	--mainpage-bg: url(<?=ROOT_RESOURCE?>/misc/Riedler_tileable.svg);
-}
-				</style>
 				<?php
 					array_unshift($styles,"/style/default.css");
 					foreach($styles as $style){

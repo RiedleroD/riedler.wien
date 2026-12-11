@@ -1,27 +1,24 @@
-body {
-	height: 100vh;
-	box-sizing: border-box;
-	margin: 0;
-	background-image: var(--mainpage-bg);
-	background-size: 20em;
-	background-repeat: repeat;
+body, html {
+	min-height: 100%;
 }
+
 main {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
 	min-height: 100%;
+	
+	>a {
+		z-index: 1;
+	}
 }
-main > a {
-	text-align: center;
-	width: fit-content;
-	padding: 1cap 0;
-	margin: 1em;
-	width: 15ch;
-	background: #000;
-	color: #FFF;
-	border: solid 2px #111;
-	font-variant: small-caps;
-	text-decoration: none;
+
+#logo {
+	width: auto;
+	min-height: 5rem;
+	max-height: 50vh;
+	aspect-ratio: 1/1;
+	transform: translateY(40%) rotate(29.5deg);
+	mix-blend-mode: screen;
 }

@@ -6,10 +6,10 @@
 ?>
 <body>
 	<main>
-		<h1>Riedler</h1>
-		<a href="music">Music</a>
-		<a href="coding">Code</a>
-		<a href="about">About</a>
+		<img id="logo" alt="LMR logo" src="<?=ROOT_RESOURCE?>/misc/lmr1.gif" width="1080" height="1080"/>
+		<a href="music" class="btn">Music</a>
+		<a href="coding" class="btn">Code</a>
+		<a class="btn">About</a>
 	</main>
 	<?php genFooter(); ?>
 </body>
