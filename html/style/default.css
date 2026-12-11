@@ -186,7 +186,7 @@ input[type="button"] {
 		-.2em var(--depth) .1em -.2em var(--i_sh1) inset
 	;
 	border: none;
-	margin: 2px;
+	margin: .2em .1em;
 	padding: calc(0.5em + var(--hdep)) calc(1em + var(--hdep)) calc(0.5em - var(--hdep)) calc(1em - var(--hdep));
 	transition-duration: .1s;
 	transition-property: box-shadow, text-shadow, padding;
@@ -200,8 +200,12 @@ input[type="button"] {
 		height: 100%;
 		z-index: -1;
 		transition: inherit;
-		box-shadow: 0 0 .05em var(--acc_ddd), 0 0 .1em var(--acc_ddd);
-		mix-blend-mode: multiply;
+		box-shadow:
+			0 0 .05em var(--acc_ddd),
+			0 0 .1em var(--acc_ddd),
+			calc(var(--hdep) - .05em) calc(.15em - var(--depth)) .05em 0 var(--acc_ddd)
+		;
+		mix-blend-mode: darken;
 	}
 	
 	&:not([disabled]):not(a:not(:link)) {
