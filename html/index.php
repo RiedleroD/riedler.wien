@@ -12,6 +12,8 @@
 			<a href="coding" class="btn">Code</a>
 			<a class="btn">About</a>
 		</div>
+		<aside class="outset">
+		</aside>
 	</main>
 	<?php genFooter(); ?>
 </body>

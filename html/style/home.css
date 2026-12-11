@@ -21,6 +21,12 @@ main {
 			font-size: min(2rem, 10vh);
 		}
 	}
+	>aside {
+		grid-area: sidebar;
+		/* TODO: horizontal variant for mobile */
+		height: 100%;
+		width: 15rem;
+	}
 }
 
 #logo {
