@@ -1,23 +1,30 @@
 main {
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-rows: 1fr auto;
+	grid-template-columns: 1fr auto;
+	grid-template-areas:
+		"img sidebar"
+		"b sidebar"
+	;
 	align-items: center;
-	justify-content: center;
+	justify-items: center;
 	flex-grow: 1;
 	
 	>div {
+		grid-area: b;
 		display: flex;
 		flex-direction: row;
 		padding: 1em 2em;
-	}
-	
-	a.btn {
-		z-index: 1;
-		font-size: min(2rem, 10vh);
+		
+		>a.btn {
+			z-index: 1;
+			font-size: min(2rem, 10vh);
+		}
 	}
 }
 
 #logo {
+	grid-area: img;
 	width: auto;
 	min-height: 5rem;
 	max-height: 50vh;
