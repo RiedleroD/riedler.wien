@@ -104,22 +104,28 @@ main {/*doesn't work with newest firefox since they introduced those new scrollb
 }
 /* shaded containers */
 .inset {
-	--i_bg: var(--acc_d);
-	--i_sh2: var(--acc_ddd);
 	border-radius: 1px;
 	background-color:var(--acc_dd);
 	box-shadow:
-		-.0125em 0 .05em .025em var(--acc_ddd),
-		-.025em 0 .05em .05em var(--acc),
-		0 .1em .1em .1em var(--acc_ddd) inset
+		-.025rem .025rem .05rem 0rem var(--acc_ddd),
+		.025rem -.05rem .1rem -.025rem var(--acc_ddd),
+		.025rem -.05rem .05rem .025rem rgb(from var(--acc) r g b / 50%),
+		.075rem -.075rem .025rem -.05rem var(--acc_dd) inset,
+		.075rem -.15rem .2rem -.1rem var(--acc) inset,
+		-.1rem .2rem .1rem -.05rem var(--acc_ddd) inset
 	;
-	text-shadow: .0125em -.025em .025em var(--bg), -.0125em .025em .05em var(--sh2);
+	text-shadow:
+		.025rem -.05rem .025rem var(--acc_dd),
+		-.025rem .05rem .1rem var(--acc_ddd)
+	;
 }
 /* footer */
 footer {
 	align-self: start;
 	color: var(--acc_hh);
-	padding: .5em 1em .75em .75em;
+	padding: .5rem 1rem 1rem .75rem;
+	margin-bottom: -0.5rem;
+	margin-left: -0.25rem;
 	--lnk: var(--acc_hh);
 	--lnk_h: var(--acc_hhh)
 }
