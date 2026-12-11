@@ -12,12 +12,13 @@ body{
 		more h/d means more bright/dark
 	 */
 	/*accent colors*/
-	--acc_hh: #AFF;
-	--acc_h: #8cc;
-	--acc: #6AA;
+	--acc_hhh: #C5F8F8;
+	--acc_hh: #75D0D2;
+	--acc_h: #5FABAC;
+	--acc: #407777;
 	--acc_d: #244;
-	--acc_dd: #122;
-	--acc_ddd: #0a1515;
+	--acc_dd: #0E2222;
+	--acc_ddd: #071616;
 	/*logo colors*/
 	--blu: #298FD5;
 	--red: #EC7F10; /* actually orange, but whatever */
@@ -31,7 +32,7 @@ body{
 	--lnk:#418BA4;
 	/* some basic styles */
 	box-sizing: border-box;
-	color:var(--acc);
+	color: var(--acc_h);
 	background-color: var(--acc_ddd);
 	font-family:Tahoma, Arial, sans-serif;
 	margin: 0;
@@ -99,7 +100,7 @@ main {/*doesn't work with newest firefox since they introduced those new scrollb
 /* text selections */
 ::selection{
 	color:var(--acc_d);
-	background-color:var(--acc_h);
+	background-color: var(--acc_hh);
 }
 /* shaded containers */
 .inset {
@@ -117,10 +118,10 @@ main {/*doesn't work with newest firefox since they introduced those new scrollb
 /* footer */
 footer {
 	align-self: start;
-	color:var(--acc_h);
+	color: var(--acc_hh);
 	padding: .5em 1em .75em .75em;
-	--lnk:var(--acc_h);
-	--lnk_h:var(--acc_hh)
+	--lnk: var(--acc_hh);
+	--lnk_h: var(--acc_hhh)
 }
 /* text stuff */
 h1{
@@ -128,10 +129,10 @@ h1{
 	font-variant-caps:small-caps;
 }
 h1,h2,h3,h4{
-	color:var(--acc_h);
+	color: var(--acc_hh);
 }
 fieldset{
-	border-color:var(--acc);
+	border-color: var(--acc_h);
 	border-style:groove;
 	border-width:2px;
 	border-right:none;
@@ -168,10 +169,10 @@ input[type="button"] {
 	text-decoration: none;
 	
 	--i_bg: var(--acc_d);
-	--i_txt: var(--acc_h);
+	--i_txt: var(--acc_hh);
 	--i_sh1: var(--acc_dd);
 	--i_sh2: var(--acc_ddd);
-	--i_hl: var(--acc);
+	--i_hl: var(--acc_h);
 	--depth: 0em;
 	--hdep: calc(var(--depth) * 0.5);
 	
@@ -213,11 +214,11 @@ input[type="button"] {
 	
 	&:not([disabled]):not(a:not(:link)) {
 		&:hover {
-			--i_bg: var(--acc);
+			--i_bg: var(--acc_h);
 			--i_txt: var(--acc_dd);
 			--i_sh1: var(--acc_d);
 			--i_sh2: var(--acc_dd);
-			--i_hl: var(--acc_hh);
+			--i_hl: var(--acc_hhh);
 		}
 		&:active {
 			--depth: 0.1em;
@@ -258,14 +259,14 @@ input[type="submit"] {
 	align-self:center;
 	justify-content:center;
 	margin-right:0.6em;
-	background-color:var(--acc);
+	background-color: var(--acc_h);
 	color:var(--acc_d)
 }
 .hebi>:first-child:not(img){
 	width:2em;
 }
 a.hebi:hover>div{
-	background-color:var(--acc_hh)
+	background-color: var(--acc_hhh);
 }
 a.hebi:hover>img{
 	filter:brightness(1.2);
@@ -283,13 +284,13 @@ a.hebi:hover>img{
 	height:2em;
 	align-items:center;
 	vertical-align:middle;/*self align in inline*/
-	--fg:var(--acc_h);
+	--fg: var(--acc_hh);
 	--bg:var(--acc_d);
 	--fg_h:var(--acc_dd);
-	--bg_h:var(--acc);
+	--bg_h: var(--acc_h);
 }
 #masterplayer[disabled]{
-	--fg:var(--acc);
+	--fg: var(--acc_h);
 }
 #masterplayer[disabled]>:is(div,svg){
 	cursor:not-allowed;
@@ -310,7 +311,7 @@ a.hebi:hover>img{
 }
 #masterplayer:not([disabled])>svg:hover{
 	color:var(--acc_dd);
-	background-color:var(--acc);
+	background-color: var(--acc_h);
 }
 #masterplayer>span{
 	margin:0 0.5em 0 0em;
