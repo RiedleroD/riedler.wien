@@ -112,10 +112,12 @@ legend>:is(h2,h3,h4){
 	margin-top:0.25em;
 }
 a{
-	color:var(--lnk);
-}
-a:hover{
-	color:var(--lnk_h);
+	--i_txt: var(--lnk);
+	color: var(--i_txt);
+	
+	&:hover {
+		--i_txt: var(--lnk_h);
+	}
 }
 /* footer */
 footer{
@@ -129,50 +131,80 @@ footer{
 	--lnk:var(--acc_h);
 	--lnk_h:var(--acc_hh)
 }
-/* buttons */
-.btn{
+/* everything pressable */
+.btn, button,
+input[type="submit"],
+input[type="button"] {
+	appearance: none;
 	display:inline-flex;
-	align-items:center;
-	vertical-align:middle;
-	--txt:var(--acc_h);
-	--txt_h:var(--acc_dd);
-	--bgc:var(--acc_d);
-	--bgc_h:var(--acc);
-	border:none;
-	color:var(--txt);
-	background-color:var(--bgc);
-	text-decoration:none;
-	padding:0 0.6em;
-	margin:0.1em 0;
-	line-height:2em;
-	border-radius:0.25em;
-	user-select:none;
-	white-space:nowrap;
+	cursor: pointer;
+	box-sizing: content-box;
+	position: relative;
+	font-size: inherit;
+	font-family: inherit;
+	font-weight: 500;
+	text-decoration: none;
+	
+	--i_bg: var(--acc_d);
+	--i_txt: var(--acc_h);
+	--i_sh1: var(--acc_dd);
+	--i_sh2: var(--acc_ddd);
+	--i_hl: var(--acc);
+	--depth: 0em;
+	--hdep: calc(var(--depth) * 0.5);
+	
+	background-color: var(--i_bg);
+	color: var(--i_txt);
+	text-shadow: .0125em -.025em .025em var(--i_bg), -.0125em .025em .05em var(--i_sh2);
+	box-shadow:
+		calc(var(--depth) * -0.33) calc(var(--depth) * 0.75) .05em calc(0.75 * var(--depth) - .05em) var(--acc_dd) inset,
+		calc(.2em - var(--depth)) var(--depth) .1em -.2em var(--i_sh1) inset,
+		calc(-.05em - var(--depth) * 0.25) calc(0.25 * var(--depth) + .125em) .1em -.05em var(--i_hl) inset,
+		calc(.05em - var(--depth)) calc(var(--depth) - .2em) .05em -.1em var(--i_sh1) inset,
+		-.2em var(--depth) .1em -.2em var(--i_sh1) inset
+	;
+	border: none;
+	margin: 2px;
+	padding: calc(0.5em + var(--hdep)) calc(1em + var(--hdep)) calc(0.5em - var(--hdep)) calc(1em - var(--hdep));
+	transition-duration: .1s;
+	transition-property: box-shadow, text-shadow, padding;
+	
+	&::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		transition: inherit;
+		box-shadow: 0 0 .05em var(--acc_ddd), 0 0 .1em var(--acc_ddd);
+		mix-blend-mode: multiply;
+	}
+	
+	&:not([disabled]):not(a:not(:link)) {
+		&:hover {
+			--i_bg: var(--acc);
+			--i_txt: var(--acc_dd);
+			--i_sh1: var(--acc_d);
+			--i_sh2: var(--acc_dd);
+			--i_hl: var(--acc_hh);
+		}
+		&:active {
+			--depth: 0.1em;
+		}
+	}
+	&[disabled],
+	&:is(a:not(:link)) {
+		cursor: not-allowed;
+		--i_bg: var(--gry_d);
+		--i_txt: var(--gry);
+		--i_sh1: var(--gry_dd);
+		--i_hl: var(--gry_h);
+	}
 }
-a.btn{
-	cursor:pointer;
-}
-button.btn,
-input[type="submit"].btn{
-	cursor:pointer;
-	box-sizing:content-box;/*why tf*/
-	font-size:inherit;/*WHY THE FUCK, DO YOU KNOW HOW LONG IT TOOK ME TO FIND THIS???*/
-	font-family:inherit;
-}
-input[type="submit"].btn{
+input[type="submit"] {
 	font-weight:bold;
-	border:solid 1px var(--acc_h);
-	--bgc_h:var(--acc);
-	--txt_h:var(--acc_dd);
-}
-a.btn:hover,
-button.btn:hover,
-input[type="submit"].btn:hover{
-	color:var(--txt_h);
-	background-color:var(--bgc_h);
-}
-input[type="submit"].btn:hover{
-	border:solid 1px var(--acc);
 }
 /* play buttons for masterplayer */
 .btn.play,
