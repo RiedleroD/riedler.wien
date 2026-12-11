@@ -65,7 +65,7 @@
 		echo '</div></nav>';
 	}
 	function genFooter(){
-		echo '<footer>©2025 | Riedler &lt;<a href="mailto:admin@riedler.wien">admin@riedler.wien</a>&gt; | <a href="https://github.com/RiedleroD/riedler.wien">Contribute</a></footer>';
+		echo '<footer class="inset">©2025 | Riedler &lt;<a href="mailto:admin@riedler.wien">admin@riedler.wien</a>&gt; | <a href="https://github.com/RiedleroD/riedler.wien">Contribute</a></footer>';
 	}
 	function sessionSetup(){
 		session_start();
