@@ -7,9 +7,11 @@
 <body>
 	<main>
 		<img id="logo" alt="LMR logo" src="<?=ROOT_RESOURCE?>/misc/lmr1.gif" width="1080" height="1080"/>
-		<a href="music" class="btn">Music</a>
-		<a href="coding" class="btn">Code</a>
-		<a class="btn">About</a>
+		<div class="inset">
+			<a href="music" class="btn">Music</a>
+			<a href="coding" class="btn">Code</a>
+			<a class="btn">About</a>
+		</div>
 	</main>
 	<?php genFooter(); ?>
 </body>

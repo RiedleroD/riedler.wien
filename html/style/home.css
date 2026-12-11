@@ -5,17 +5,22 @@ main {
 	justify-content: center;
 	flex-grow: 1;
 	
-	>a {
+	>div {
+		display: flex;
+		flex-direction: row;
+		padding: 1em 2em;
+	}
+	
+	a.btn {
 		z-index: 1;
+		font-size: min(2rem, 10vh);
 	}
 }
 
 #logo {
-	position: absolute;
 	width: auto;
 	min-height: 5rem;
 	max-height: 50vh;
 	aspect-ratio: 1/1;
-	transform: translateY(-30%) rotate(29.5deg);
 	mix-blend-mode: screen;
 }
