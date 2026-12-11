@@ -31,6 +31,7 @@ body{
 	--lnk_h:#6AC;
 	--lnk:#418BA4;
 	/* some basic styles */
+	color-scheme: dark;
 	box-sizing: border-box;
 	color: var(--acc_h);
 	background-color: var(--acc_ddd);
