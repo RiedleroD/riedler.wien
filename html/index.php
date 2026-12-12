@@ -32,7 +32,22 @@
 				</svg>
 				<div class="outset"></div>
 			</div>
+			
 			<hr/>
+			
+			<img src="<?=ROOT_RESOURCE?>/misc/Riedler_88x31.gif" width="88" height="31" class="pixel"/>
+			<a href="//lili.lgbt">
+				<img src="//lili.lgbt/88x31/Lili.gif" width="88" height="31" class="pixel"/>
+			</a>
+			<a href="//sdomi.pl">
+				<img src="//sdomi.pl/img/button.bmp" width="88" height="31" class="pixel"/>
+			</a>
+			<a href="//beta.servfail.network/">
+				<img src="//beta.servfail.network/servfail-88_31.png" width="88" height="31" class="pixel"/>
+				</a>
+			<a href="https://filmroellchen.eu/">
+				<img src="https://filmroellchen.eu/img/kleines_filmroellchen.png" width="88" height="31"/>
+			</a>
 		</aside>
 	</main>
 	<?php genFooter(); ?>

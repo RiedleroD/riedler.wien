@@ -261,7 +261,20 @@ input[type="button"] {
 input[type="submit"] {
 	font-weight:bold;
 }
-/* pixelized images */
+/* other generic styles */
+hr {
+	box-sizing: border-box;
+	width: 100%;
+	height: 0;
+	background-color: var(--acc_d);
+	border: solid .1rem var(--acc_d);
+	border-top-color: var(--acc);
+	border-bottom-color: var(--acc_ddd);
+	.outset & {
+		border-top-color: var(--acc_ddd);
+		border-bottom-color: var(--acc);
+	}
+}
 .pixel {
 	image-rendering: crisp-edges;
 	image-rendering: pixelated;

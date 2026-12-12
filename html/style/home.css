@@ -33,6 +33,10 @@ main {
 		padding: 1rem;
 		overflow-y: auto;
 		
+		>a {
+			display: flex;
+		}
+		
 		img {
 			width: 100%;
 			height: auto;
