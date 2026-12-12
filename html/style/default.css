@@ -275,6 +275,10 @@ hr {
 		border-bottom-color: var(--acc);
 	}
 }
+abbr {
+	text-decoration: dashed underline;
+	cursor: help;
+}
 .pixel {
 	image-rendering: crisp-edges;
 	image-rendering: pixelated;
